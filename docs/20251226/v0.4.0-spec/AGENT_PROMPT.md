@@ -22,32 +22,32 @@ Implement Supertester v0.4.0 "Global State Isolation Suite" which adds three new
 
 Read these in order to understand what to implement:
 
-1. `/home/home/p/g/n/supertester/docs/20251226/v0.4.0-spec/00-overview.md`
-2. `/home/home/p/g/n/supertester/docs/20251226/v0.4.0-spec/01-telemetry-helpers.md`
-3. `/home/home/p/g/n/supertester/docs/20251226/v0.4.0-spec/02-logger-isolation.md`
-4. `/home/home/p/g/n/supertester/docs/20251226/v0.4.0-spec/03-ets-isolation.md`
-5. `/home/home/p/g/n/supertester/docs/20251226/v0.4.0-spec/04-integration.md`
-6. `/home/home/p/g/n/supertester/docs/20251226/v0.4.0-spec/05-migration-guide.md`
-7. `/home/home/p/g/n/supertester/docs/20251226/v0.4.0-spec/06-api-reference.md`
+1. `../supertester/docs/20251226/v0.4.0-spec/00-overview.md`
+2. `../supertester/docs/20251226/v0.4.0-spec/01-telemetry-helpers.md`
+3. `../supertester/docs/20251226/v0.4.0-spec/02-logger-isolation.md`
+4. `../supertester/docs/20251226/v0.4.0-spec/03-ets-isolation.md`
+5. `../supertester/docs/20251226/v0.4.0-spec/04-integration.md`
+6. `../supertester/docs/20251226/v0.4.0-spec/05-migration-guide.md`
+7. `../supertester/docs/20251226/v0.4.0-spec/06-api-reference.md`
 
 ### Existing Source Files (Read to Understand Patterns)
 
 Read these to understand existing code patterns and integration points:
 
-1. `/home/home/p/g/n/supertester/lib/supertester/ex_unit_foundation.ex`
-2. `/home/home/p/g/n/supertester/lib/supertester/unified_test_foundation.ex`
-3. `/home/home/p/g/n/supertester/lib/supertester/isolation_context.ex`
-4. `/home/home/p/g/n/supertester/lib/supertester/otp_helpers.ex`
-5. `/home/home/p/g/n/supertester/lib/supertester/telemetry.ex`
-6. `/home/home/p/g/n/supertester/lib/supertester/env.ex`
-7. `/home/home/p/g/n/supertester/mix.exs`
+1. `../supertester/lib/supertester/ex_unit_foundation.ex`
+2. `../supertester/lib/supertester/unified_test_foundation.ex`
+3. `../supertester/lib/supertester/isolation_context.ex`
+4. `../supertester/lib/supertester/otp_helpers.ex`
+5. `../supertester/lib/supertester/telemetry.ex`
+6. `../supertester/lib/supertester/env.ex`
+7. `../supertester/mix.exs`
 
 ### Existing Test Files (Read to Understand Test Patterns)
 
-1. `/home/home/p/g/n/supertester/test/supertester/ex_unit_foundation_test.exs`
-2. `/home/home/p/g/n/supertester/test/supertester/otp_helpers_test.exs`
-3. `/home/home/p/g/n/supertester/test/supertester/telemetry_test.exs`
-4. `/home/home/p/g/n/supertester/test/test_helper.exs`
+1. `../supertester/test/supertester/ex_unit_foundation_test.exs`
+2. `../supertester/test/supertester/otp_helpers_test.exs`
+3. `../supertester/test/supertester/telemetry_test.exs`
+4. `../supertester/test/test_helper.exs`
 
 ---
 
@@ -56,7 +56,7 @@ Read these to understand existing code patterns and integration points:
 ### Project Structure
 
 ```
-/home/home/p/g/n/supertester/
+../supertester/
 ├── lib/supertester/
 │   ├── assertions.ex
 │   ├── chaos_helpers.ex
@@ -120,7 +120,7 @@ end
 
 ### Step 2: Extend IsolationContext
 
-Update `/home/home/p/g/n/supertester/lib/supertester/isolation_context.ex`:
+Update `../supertester/lib/supertester/isolation_context.ex`:
 
 Add new fields to the struct as specified in `00-overview.md`:
 - `telemetry_test_id`
@@ -133,7 +133,7 @@ Add new fields to the struct as specified in `00-overview.md`:
 
 ### Step 3: Implement TelemetryHelpers
 
-**Test file**: `/home/home/p/g/n/supertester/test/supertester/telemetry_helpers_test.exs`
+**Test file**: `../supertester/test/supertester/telemetry_helpers_test.exs`
 
 Write tests for:
 - `setup_telemetry_isolation/0`
@@ -147,13 +147,13 @@ Write tests for:
 - `with_telemetry/2`, `/3`
 - `emit_with_context/3`
 
-**Implementation file**: `/home/home/p/g/n/supertester/lib/supertester/telemetry_helpers.ex`
+**Implementation file**: `../supertester/lib/supertester/telemetry_helpers.ex`
 
 Implement per specification in `01-telemetry-helpers.md`.
 
 ### Step 4: Implement LoggerIsolation
 
-**Test file**: `/home/home/p/g/n/supertester/test/supertester/logger_isolation_test.exs`
+**Test file**: `../supertester/test/supertester/logger_isolation_test.exs`
 
 Write tests for:
 - `setup_logger_isolation/0` and `/1`
@@ -166,13 +166,13 @@ Write tests for:
 - `with_level/2`
 - `with_level_and_capture/2`
 
-**Implementation file**: `/home/home/p/g/n/supertester/lib/supertester/logger_isolation.ex`
+**Implementation file**: `../supertester/lib/supertester/logger_isolation.ex`
 
 Implement per specification in `02-logger-isolation.md`.
 
 ### Step 5: Implement ETSIsolation
 
-**Test file**: `/home/home/p/g/n/supertester/test/supertester/ets_isolation_test.exs`
+**Test file**: `../supertester/test/supertester/ets_isolation_test.exs`
 
 Write tests for:
 - `setup_ets_isolation/0`, `/1` (list), `/1` (context), `/2`
@@ -182,13 +182,13 @@ Write tests for:
 - `get_mirror/1` and `get_mirror!/1`
 - `with_table/2` and `/3`
 
-**Implementation file**: `/home/home/p/g/n/supertester/lib/supertester/ets_isolation.ex`
+**Implementation file**: `../supertester/lib/supertester/ets_isolation.ex`
 
 Implement per specification in `03-ets-isolation.md`.
 
 ### Step 6: Update ExUnitFoundation
 
-Update `/home/home/p/g/n/supertester/lib/supertester/ex_unit_foundation.ex`:
+Update `../supertester/lib/supertester/ex_unit_foundation.ex`:
 
 Add new options as specified in `04-integration.md`:
 - `telemetry_isolation: true`
